@@ -21,6 +21,13 @@ TODO: look into bloat / cache cleanup tools e.g. null-e or rasa.
 
 ```bash
 docker system prune -af
+docker volume prune -af
+# podman
+rm -rf ~/.local/share/containers/storage
+uv cache clean
+rm -rf ~/.cache/pypoetry
+gio trash --empty
+rm -rf ~/.cache/JetBrains/IdeaIC2024.1 ~/.cache/JetBrains/IdeaIC2024.3
 ```
 
 # Updating
