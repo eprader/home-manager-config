@@ -65,7 +65,7 @@ in
       pyrefly
       nil
       nixd
-      ccls
+      clang-tools
       lua-language-server
       tailwindcss-language-server
       typescript-go

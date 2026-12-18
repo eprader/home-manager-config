@@ -90,4 +90,5 @@ vim.lsp.enable {
     "helm_ls",
     "tsgo",
     "pyrefly",
+    "clangd",
 }
