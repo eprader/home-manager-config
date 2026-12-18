@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       add_newline = false;
-      format = "$username$hostname( $shlvl)( $directory)( $git_branch$git_commit$git_state$git_status)( $nix_shell)( $cmd_duration)( $character) ";
+      format = "$username$hostname( $shlvl)( $directory)( $git_branch$git_commit$git_state$git_status)( via$nix_shell$spack)( $cmd_duration)( $character) ";
       username = {
         format = "[$user]($style)";
         show_always = true;
@@ -25,9 +25,14 @@
         style = "bold blue";
       };
       nix_shell = {
-        format = "via [$symbol]($style)";
+        format = " [$symbol]($style)";
         symbol = "󱄅";
         style = "blue";
+      };
+      spack = {
+        format = " [$symbol]($style)";
+        symbol = "";
+        style = "#ffa500";
       };
       cmd_duration = {
         format = "took [$duration]($style)";
