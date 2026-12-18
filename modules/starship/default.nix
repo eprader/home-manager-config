@@ -4,7 +4,7 @@
     enable = true;
     settings = {
       add_newline = false;
-      format = "$username$hostname( $shlvl)( $directory)( $git_branch$git_commit$git_state$git_status)( via$nix_shell$spack)( $cmd_duration)( $character) ";
+      format = "$username$hostname( $shlvl)( $directory)( $git_branch$git_commit$git_state$git_status)( via$nix_shell$spack$python)( $cmd_duration)( $character) ";
       username = {
         format = "[$user]($style)";
         show_always = true;
@@ -33,6 +33,16 @@
         format = " [$symbol]($style)";
         symbol = "";
         style = "#ffa500";
+      };
+      # Only when a venv is active: pip, uv and poetry activation all set VIRTUAL_ENV.
+      python = {
+        format = " [$symbol]($style)";
+        symbol = "󰌠";
+        style = "yellow";
+        detect_extensions = [ ];
+        detect_files = [ ];
+        detect_folders = [ ];
+        detect_env_vars = [ "VIRTUAL_ENV" ];
       };
       cmd_duration = {
         format = "took [$duration]($style)";
