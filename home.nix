@@ -15,7 +15,9 @@ in
     ];
   };
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+  };
 
   imports = [
     ./modules/git
@@ -51,7 +53,6 @@ in
     };
 
     packages = with pkgs; [
-
       # NOTE: These packages are used for `fonts.fontconfig`.
       nerd-fonts.fira-code
       noto-fonts-color-emoji
@@ -66,7 +67,6 @@ in
       tailspin
       ncdu # disk usage explorer
       tectonic
-
       (discord-ptb.override {
         commandLineArgs = "--force-device-scale-factor=1.2";
       })
@@ -132,10 +132,6 @@ in
       "gpl" = {
         user = "csaz9581";
         hostname = "zid-gpl.uibk.ac.at";
-      };
-      "lcc3" = {
-        user = "cb761029";
-        hostname = "login.lcc3.uibk.ac.at";
       };
     };
   };
