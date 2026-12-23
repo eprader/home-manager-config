@@ -27,6 +27,7 @@ in
     ./modules/gtk.nix
     ./modules/rofi
     ./modules/kitty
+    ./modules/fzf-completion
     ./modules/readline
     ./modules/starship
     ./modules/lsd.nix
