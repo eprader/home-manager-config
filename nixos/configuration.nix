@@ -165,6 +165,12 @@
     openFirewall = true;
   };
 
+  # avahi's hardened unit lacks CAP_DAC_OVERRIDE, so its own cleanup of a stale
+  # /run/avahi-daemon/pid fails; clear it with full privileges before each start.
+  # shortcut: nixpkgs unit workaround, drop once upstream stale-PID cleanup works.
+  systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
+    "+${pkgs.coreutils}/bin/rm -f /run/avahi-daemon/pid";
+
   services.printing = {
     enable = true;
     drivers = with pkgs; [
