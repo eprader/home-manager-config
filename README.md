@@ -28,6 +28,8 @@ uv cache clean
 rm -rf ~/.cache/pypoetry
 gio trash --empty
 rm -rf ~/.cache/JetBrains/IdeaIC2024.1 ~/.cache/JetBrains/IdeaIC2024.3
+spack gc -E -y            # uninstall installed packs not needed by ANY env (incl. this one)
+spack clean -sdmp         # sweep stages/downloads/misc-cache, incl. the removed pkg's
 ```
 
 # Updating
