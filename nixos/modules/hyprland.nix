@@ -30,12 +30,16 @@
     settings = {
       default_session = {
         user = "greeter";
-        command = ''
-          ${pkgs.tuigreet}/bin/tuigreet \
-          --sessions ${pkgs.hyprland}/share/wayland-sessions \
-          --remember \
-          --remember-session \
-          --theme '${
+        # NOTE: Keep this command on a single line. `pkgs.formats.toml` in 26.11
+        # serializes multiline strings as TOML literal blocks (`'''`), which
+        # greetd's `inish` config parser cannot read, causing greetd to exit
+        # immediately and leaving the boot stuck without a greeter.
+        command = builtins.concatStringsSep " " [
+          "${pkgs.tuigreet}/bin/tuigreet"
+          "--sessions ${pkgs.hyprland}/share/wayland-sessions"
+          "--remember"
+          "--remember-session"
+          "--theme '${
             builtins.concatStringsSep ";" [
               "text=cyan"
               "time=blue"
@@ -48,10 +52,10 @@
               "action=magenta"
               "button=grey"
             ]
-          }' \
-          --asterisks \
-          --asterisks-char O
-        '';
+          }'"
+          "--asterisks"
+          "--asterisks-char O"
+        ];
       };
     };
   };
