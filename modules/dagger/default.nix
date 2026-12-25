@@ -87,7 +87,7 @@ in
     # minFreeSpace overrides the engine's 20%-of-disk default GC target; on a
     # nearly full disk that prunes the whole cache at every session close.
     xdg.configFile."dagger/engine.json".text = builtins.toJSON {
-      registries.docker.io.mirrors = [ "mirror.gcr.io" ];
+      registries."docker.io".mirrors = [ "mirror.gcr.io" ];
       gc.minFreeSpace = "2GB";
     };
   };
