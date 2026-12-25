@@ -10,7 +10,6 @@ in
   programs.opencode = {
     enable = true;
     package = unstable.opencode;
-    settings = lib.importJSON ./opencode.json;
-    tui = lib.importJSON ./tui.json;
+    cli = lib.importJSON ./cli.json;
   };
 }

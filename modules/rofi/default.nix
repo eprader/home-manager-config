@@ -2,10 +2,10 @@
 {
   programs.rofi = {
     enable = true;
-    cycle = true;
-    modes = [ "drun" ];
     theme = ./theme.rasi;
-    extraConfig = {
+    settings = {
+      cycle = true;
+      modes = [ "drun" ];
       display-drun = "";
       hide-scrollbar = true;
       sidebar-mode = false;

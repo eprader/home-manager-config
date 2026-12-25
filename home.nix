@@ -82,6 +82,7 @@ in
     ];
 
     pointerCursor = {
+      enable = true;
       x11.enable = true; # INFO: Sets `XCURSOR_THEME` and `XCURSOR_SIZE`
       package = pkgs.capitaine-cursors;
       name = "capitaine-cursors";

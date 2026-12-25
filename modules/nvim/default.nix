@@ -68,7 +68,7 @@ in
       clang-tools
       lua-language-server
       tailwindcss-language-server
-      typescript-go
+      typescript
       yaml-language-server
       helm-ls
     ];

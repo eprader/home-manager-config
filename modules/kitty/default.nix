@@ -15,7 +15,7 @@
     };
   };
 
-  programs.rofi.terminal = "kitty";
+  programs.rofi.settings.terminal = "kitty";
 
   programs.ssh.settings = {
     "*" = {
