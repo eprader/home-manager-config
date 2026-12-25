@@ -170,15 +170,21 @@
   systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
     "+${pkgs.coreutils}/bin/rm -f /run/avahi-daemon/pid";
 
-  # xdg-desktop-portal.service has `Requisite=graphical-session.target`, but
-  # graphical-session.target is never activated because Hyprland is launched via
-  # UWSM (systemd.enable = false in home-manager modules/hypr/default.nix),
-  # not through a systemd user service. This causes the base portal front-end
-  # to fail with "Dependency failed" on every nixos-rebuild switch, even though
-  # the hyprland and gtk portal backends run fine.
-  systemd.user.services."xdg-desktop-portal.service".unitConfig = {
-    Requisite = "";
-  };
+  # xdg-desktop-portal.service ships with `Requisite=graphical-session.target`
+  # in 26.11. The portal front-end is D-Bus activated early during tty logins
+  # and nixos-rebuild switches, where no graphical session is active, so it
+  # fails with "Dependency failed". An empty `Requisite=` drop-in cannot clear
+  # dependency lists in systemd 262, so patch the installed unit instead
+  # (UWSM sessions still activate graphical-session.target and
+  # PartOf=graphical-session.target still ties the portal to session shutdown).
+  nixpkgs.overlays = [
+    (final: prev: {
+      xdg-desktop-portal = prev.runCommand "${prev.xdg-desktop-portal.name}-no-requisite" { } ''
+        cp -a --no-preserve=mode,ownership ${prev.xdg-desktop-portal}/. $out/
+        sed -i '/^Requisite=graphical-session\.target$/d' $out/share/systemd/user/xdg-desktop-portal.service
+      '';
+    })
+  ];
 
   services.printing = {
     enable = true;
