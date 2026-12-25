@@ -38,6 +38,7 @@ in
     # ./modules/latex.nix
     ./modules/hyprmoncfg.nix
     ./modules/k9s
+    ./modules/dagger
     ./modules/opencode
   ];
 
@@ -178,6 +179,10 @@ in
   };
 
   services.hyprmoncfg.enable = true;
+  programs.dagger = {
+    enable = true;
+    engine = "podman";
+  };
 
   programs.home-manager.enable = true;
 
